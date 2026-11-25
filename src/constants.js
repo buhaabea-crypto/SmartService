@@ -47,7 +47,7 @@ export const TITLE = {
 }
 export const CAT = { ...TITLE, fix: 'System warning' }
 export const CATS = ['New vacant table', 'Cleaning started', 'Cleaning completed', 'System warning', 'Information']
-export const RANGES = { today: 'Today', 7: 'Last 7 days', 30: 'Last 30 days' }
+export const RANGES = [['today', 'Today'], ['7', 'Last 7 days'], ['30', 'Last 30 days']]
 
 // [название, иконка, минимальный уровень роли]
 export const NAV = [

@@ -106,7 +106,7 @@ export function Notifs() {
       <button type="button" className="btn" disabled={!unread || c.busy} onClick={() => c.act('readall')}>Mark all as read</button></div>
     <div className="bar2">
       <select className="in" value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category"><option>All</option>{CATS.map((k) => <option key={k}>{k}</option>)}</select>
-      <select className="in" value={dr} onChange={(e) => setDr(e.target.value)} aria-label="Date"><option value="all">All dates</option>{Object.entries(RANGES).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></div>
+      <select className="in" value={dr} onChange={(e) => setDr(e.target.value)} aria-label="Date"><option value="all">All dates</option>{RANGES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></div>
     <div className="card">{!list.length ? <div className="empty">No notifications for this filter.</div> : list.map((e) => {
       const t = c.st.tables.find((x) => x.id === e.table)
       const [icon, color] = EV[e.type] || EV.info

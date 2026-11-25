@@ -67,7 +67,7 @@ export const Seg = ({ v, set }) => (
 )
 
 export const RangeSel = ({ v, set, ranges }) => (
-  <select className="in" value={v} onChange={(e) => set(e.target.value)} aria-label="Date range">{Object.entries(ranges).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
+  <select className="in" value={v} onChange={(e) => set(e.target.value)} aria-label="Date range">{ranges.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
 )
 
 export const Drawer = ({ title, onClose, children }) => (
