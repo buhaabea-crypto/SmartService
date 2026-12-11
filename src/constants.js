@@ -53,6 +53,7 @@ export const RANGES = [['today', 'Today'], ['7', 'Last 7 days'], ['30', 'Last 30
 export const NAV = [
   ['Dashboard', 'home', 0],
   ['Table Monitoring', 'grid', 0],
+  ['Camera Preview', 'play', 1],
   ['Notifications', 'bell', 0],
   ['Analytics', 'chart', 1],
   ['Employees', 'users', 1],

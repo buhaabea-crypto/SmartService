@@ -10,6 +10,10 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+computer-vision/.venv/
+computer-vision/*.pt
+__pycache__/
+.pytest_cache/
 *.local
 .env
 .env.*

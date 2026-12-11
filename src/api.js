@@ -77,8 +77,28 @@ export async function sendTelegramSummary() {
       const body = await error.context.json().catch(() => null)
       if (body?.error) detail = body.error
     }
+
     return { error: detail }
   }
+
   if (data?.sent === true) return { warning: data.warning }
   return { error: 'Telegram did not confirm the message.' }
+}
+
+export async function inviteStaff(email) {
+  const redirect = new URL(window.location.href)
+  redirect.search = '?invite=1'
+  redirect.hash = ''
+  const { data, error } = await supabase.functions.invoke('invite-staff', {
+    body: { email, redirectTo: redirect.toString() },
+  })
+  if (error) {
+    let detail = error.message
+    if (error.context instanceof Response) {
+      const body = await error.context.json().catch(() => null)
+      if (body?.error) detail = body.error
+    }
+    return { error: detail }
+  }
+  return data?.sent === true ? {} : { error: 'The invitation service did not confirm the request.' }
 }

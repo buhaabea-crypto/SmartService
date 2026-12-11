@@ -1,0 +1,23 @@
+class TableStatus:
+    AVAILABLE = "AVAILABLE"
+    OCCUPIED = "OCCUPIED"
+    NEEDS_CLEANING = "NEEDS_CLEANING"
+    CLEANING = "CLEANING"
+    UNKNOWN = "UNKNOWN"
+
+
+class Settings:
+    CV_MODEL_PATH = "yolov8n.pt"
+    CV_CONFIDENCE_THRESHOLD = 0.4
+    CV_DEVICE = "cpu"
+    CV_USE_TRACKING = False
+    CV_DETECT_ITEMS = True
+    CV_FRAME_INTERVAL = 1.0
+    CV_OCCUPIED_AFTER = 5
+    CV_EMPTY_AFTER = 10
+    CV_ITEMS_AFTER = 6
+    CV_RESEAT_SECONDS = 180
+    SAMPLE_VIDEO_PATH = ""
+
+
+settings = Settings()

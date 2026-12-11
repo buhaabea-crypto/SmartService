@@ -3,6 +3,7 @@ import { Ctx } from './context'
 import { CAT, CATS, EV, KEYS, LVL, RANGES, ST, TITLE } from './constants'
 import { cut, dur, hm, roleLabel, stats, when } from './utils'
 import { Bar, Donut, Drawer, Feed, Ic, Legend, Line, Pill, RangeSel, Seg, TCard, TableList } from './ui'
+import { inviteStaff } from './api'
 
 const statusParts = (tables) => KEYS.map((k) => ({ k, v: tables.filter((t) => t.status === k).length }))
 
@@ -146,6 +147,25 @@ export function Employees() {
   const [q, setQ] = useState('')
   const [rl, setRl] = useState('All')
   const [sel, setSel] = useState(null)
+  const [email, setEmail] = useState('')
+  const [inviting, setInviting] = useState(false)
+  const [inviteError, setInviteError] = useState('')
+  const [inviteSuccess, setInviteSuccess] = useState('')
+  async function invite(event) {
+    event.preventDefault()
+    setInviting(true)
+    setInviteError('')
+    setInviteSuccess('')
+    try {
+      const result = await inviteStaff(email.trim())
+      if (result.error) setInviteError(result.error)
+      else { setInviteSuccess(`Invitation requested for ${email.trim()}. Check their inbox.`); setEmail('') }
+    } catch (error) {
+      setInviteError(`Could not send the invitation: ${error.message}`)
+    } finally {
+      setInviting(false)
+    }
+  }
   const rows = c.people
     .map((p) => ({
       ...p,
@@ -158,6 +178,16 @@ export function Employees() {
   const log = s ? c.st.events.filter((e) => e.emp === s.name).slice(0, 8) : []
   return <div className="page">
     <div className="ph"><div><h1>Employees</h1><span className="mu">Approved staff. Roles are assigned by the administrator in Supabase.</span></div></div>
+    {c.level >= 2 && <div className="card" style={{ marginBottom: 16 }}>
+      <h3>Invite an employee</h3>
+      <p className="mu" style={{ marginTop: 6 }}>They will receive a link to confirm their email and set a password. New employees have the Employee role.</p>
+      <form className="fr" style={{ marginTop: 12 }} onSubmit={invite}>
+        <label className="mu">Email<input className="in" type="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" /></label>
+        <button className="btn pri" disabled={inviting}>{inviting ? 'Sending…' : 'Send invitation'}</button>
+      </form>
+      {inviteError && <p role="alert">{inviteError}</p>}
+      {inviteSuccess && <p role="status">{inviteSuccess}</p>}
+    </div>}
     <div className="bar2"><input className="in" placeholder="Search employees" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search employees" />
       <select className="in" value={rl} onChange={(e) => setRl(e.target.value)} aria-label="Role"><option>All</option>{Object.keys(LVL).map((k) => <option key={k}>{k}</option>)}</select></div>
     <div className="card">{!rows.length ? <div className="empty">No employees match your search.</div> : <div style={{ overflowX: 'auto' }}><table className="lt"><thead><tr><th>Name</th><th>Role</th><th>Active tasks</th><th>Completed (30d)</th><th>Current task</th><th>Last active</th></tr></thead><tbody>

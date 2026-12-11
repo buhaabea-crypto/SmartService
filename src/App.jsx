@@ -1,14 +1,33 @@
 import { useCallback, useEffect, useState } from 'react'
-import { supabase } from './supabaseClient'
+import { invitationAccessToken, supabase } from './supabaseClient'
 import { Auth } from './Auth'
 import { AccessGate } from './AccessGate'
 import { Shell } from './Shell'
+import { InvitationSetup } from './InvitationSetup'
 
 function App() {
   const [session, setSession] = useState(null)
   const [ready, setReady] = useState(false)
   const [notice, setNotice] = useState(null)
+  const [invitation, setInvitation] = useState(() => new URLSearchParams(window.location.search).get('invite') === '1')
   const notify = useCallback((message, error = false) => setNotice({ message, error }), [])
+
+  function finishInvitation() {
+    sessionStorage.removeItem('smartservice.invitedUser')
+    const url = new URL(window.location.href)
+    url.searchParams.delete('invite')
+    window.history.replaceState(null, '', url)
+    setInvitation(false)
+  }
+
+  const invitedSession = session && (
+    (invitationAccessToken && invitationAccessToken === session.access_token) ||
+    sessionStorage.getItem('smartservice.invitedUser') === session.user.id
+  )
+
+  useEffect(() => {
+    if (invitation && invitedSession) sessionStorage.setItem('smartservice.invitedUser', session.user.id)
+  }, [invitation, invitedSession, session])
 
   useEffect(() => {
     let active = true
@@ -33,7 +52,9 @@ function App() {
   return <>
     {!ready
       ? <div className="authwrap mu">Loading…</div>
-      : session
+      : invitation
+        ? <InvitationSetup session={invitedSession ? session : null} notify={notify} onDone={finishInvitation} />
+        : session
         ? <AccessGate key={session.user.id} session={session} notify={notify}>
           {({ profile, setProfile }) => <Shell session={session} profile={profile} setProfile={setProfile} notify={notify} />}
         </AccessGate>

@@ -7,8 +7,9 @@ import { displayName, roleLabel } from './utils'
 import { useSnapshot } from './useSnapshot'
 import { Brand, Ic } from './ui'
 import { Analytics, Dashboard, Employees, Monitor, Notifs, Settings, TableDetail } from './pages'
+import { CameraPreview } from './CameraPreview'
 
-const PAGES = { Dashboard, 'Table Monitoring': Monitor, Notifications: Notifs, Analytics, Employees, Settings }
+const PAGES = { Dashboard, 'Table Monitoring': Monitor, 'Camera Preview': CameraPreview, Notifications: Notifs, Analytics, Employees, Settings }
 
 export function Shell({ session, profile, setProfile, notify }) {
   const userId = session.user.id
