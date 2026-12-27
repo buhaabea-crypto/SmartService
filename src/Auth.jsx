@@ -25,6 +25,15 @@ export function Auth({ notify }) {
     }
   }
 
+  async function resetPassword(event) {
+    if (!event.currentTarget.form.elements.email.reportValidity()) return
+    setBusy(true)
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/` })
+    setBusy(false)
+    if (error) notify(`Could not send the reset link: ${error.message}`, true)
+    else notify('If an account with this email exists, a reset link is on its way. Check your spam folder too.')
+  }
+
   return <main className="authwrap">
     <div className="authcard">
       <div className="authbrand"><Brand /></div>
@@ -36,9 +45,10 @@ export function Auth({ notify }) {
         </div>
         <form className="fr authform" onSubmit={submit}>
           {mode === 'signup' && <label className="mu">Full name<input className="in" autoComplete="name" required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} placeholder="Anna Smith" /></label>}
-          <label className="mu">Email<input className="in" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" /></label>
+          <label className="mu">Email<input className="in" name="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" /></label>
           <label className="mu">Password<input className="in" type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required minLength={mode === 'signup' ? 6 : undefined} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={mode === 'signup' ? 'At least 6 characters' : 'Your password'} /></label>
           <button className="btn pri" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}</button>
+          {mode === 'login' && <button type="button" className="btn" disabled={busy} onClick={resetPassword}>Forgot password?</button>}
         </form>
       </div>
       <p className="mu authnote">After registration an administrator must approve your staff access.</p>
