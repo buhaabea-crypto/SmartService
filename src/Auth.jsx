@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { supabase } from './supabaseClient'
 import { Brand } from './ui'
 
+const supportEmail = import.meta.env.VITE_SUPPORT_EMAIL
+
 export function Auth({ notify }) {
   const [mode, setMode] = useState('login')
   const [name, setName] = useState('')
@@ -40,6 +42,9 @@ export function Auth({ notify }) {
         </form>
       </div>
       <p className="mu authnote">After registration an administrator must approve your staff access.</p>
+      {supportEmail && <p className="mu authnote">
+        Forgot your password? Email <a href={`mailto:${supportEmail}?subject=${encodeURIComponent('Reset my password')}`}>{supportEmail}</a> from your account address and ask for a reset.
+      </p>}
     </div>
   </main>
 }
